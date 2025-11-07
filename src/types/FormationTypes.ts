@@ -7,6 +7,13 @@
 // INTERFACES DE DONNÉES (depuis legacy)
 // ============================================================================
 
+export interface IUser {
+  uuid?: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+}
+
 export interface IFormation {
   uuid?: string;
   title: string;
@@ -22,7 +29,7 @@ export interface IFormation {
 export interface IUserRelation {
   uuid?: string;
   role?: string;
-  user?: any; // Type any comme dans le legacy
+  user?: IUser;
 }
 
 // Extensions pour les besoins spécifiques du service unifié
@@ -45,8 +52,8 @@ export interface IBookmark {
 export interface ResponseInterface {
   payload: {
     error: boolean;
-    data: any;
-    member?: any[];
+    data: unknown; // unknown au lieu de any (plus strict)
+    member?: unknown[];
     totalItems?: number;
   };
 }
@@ -96,7 +103,7 @@ export interface FormationResult {
 // TYPES REDUX
 // ============================================================================
 
-export type AppDispatch = (action: any) => Promise<any>;
+export type AppDispatch = (action: unknown) => Promise<ResponseInterface>;
 
 // ============================================================================
 // TYPES DE STRATÉGIES
