@@ -1,7 +1,7 @@
 // Version 3: FormationServicesFinal.ts (Batch API)
 
 import { IFormation } from "./interfaces";
-
+import { PrefetchService } from "./PrefetchService";
 // Type factice pour AppDispatch
 type AppDispatch = (action: any) => Promise<any>;
 

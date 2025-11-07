@@ -5,7 +5,7 @@ interface PrefetchCache {
     expiry: number;
   };
 }
-class PrefetchService {
+export class PrefetchService {
   private static instance: PrefetchService;
   private cache: PrefetchCache = {};
   private readonly CACHE_DURATION = 5 * 60 * 1000; // 5 minutes

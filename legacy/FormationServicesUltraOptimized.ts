@@ -2,6 +2,7 @@
 
 import { getConsumptions, getFormations } from "./api";
 import { IFormation } from "./interfaces";
+import { PrefetchService } from "./PrefetchService";
 
 // Type factice pour AppDispatch
 type AppDispatch = (action: any) => Promise<any>;
